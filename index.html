@@ -4,12 +4,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ankit Makar | Cybersecurity & Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Ankit Makar - Second-Year Cybersecurity Student & Developer specializing in AI-based intrusion detection, secure web development, and cloud security." />
+  <title>Ankit Makar | Cybersecurity Student, SOC &amp; Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Ankit Makar — Second-Year B.Tech Cybersecurity student &amp; developer building SOC-in-a-Box platforms (Project EYE), Android call-flood defense (PHALANX), AI intrusion detection, and mobile games." />
+  <meta name="keywords" content="Ankit Makar, Cybersecurity Portfolio, SOC-in-a-Box, Project EYE, PHALANX, Intrusion Detection, FastAPI, React, Wireshark, CTF, SNIST" />
+  <meta name="author" content="Ankit Makar" />
+  <meta name="theme-color" content="#050814" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ankit Makar | Cybersecurity Student, SOC &amp; Developer Portfolio" />
+  <meta property="og:description" content="Explore cybersecurity projects (Project EYE, PHALANX, AI Guard Dog), verified Google/Coursera &amp; TryHackMe certifications, and technical skills of Ankit Makar." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ankit Makar | Cybersecurity &amp; Developer Portfolio" />
+  <meta name="twitter:description" content="Cybersecurity student &amp; developer building modular SOC tooling, real-time call-flood protection, and AI-powered security systems." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 
 <body>
@@ -22,15 +38,15 @@
     <div class="grid-overlay"></div>
   </div>
 
-  <!-- Header / Navigation -->
-  <header class="top-nav glass-nav">
-    <a href="#home" class="logo">
+  <!-- Header / Menu Bar -->
+  <header class="top-nav glass-nav" id="top-nav">
+    <a href="#home" class="logo" aria-label="Ankit Makar Home">
       <span class="logo-box">AM</span>
       <span class="logo-text">Ankit<span class="accent-dot">.</span></span>
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="desktop-nav">
+    <!-- Desktop & Tablet Navigation -->
+    <nav class="desktop-nav" aria-label="Primary Navigation">
       <a href="#home" class="nav-link active">Home</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#certifications" class="nav-link">Certifications</a>
@@ -41,7 +57,14 @@
 
     <div class="nav-right">
       <a href="#contact" class="btn primary-btn btn-sm hide-mobile">Get In Touch</a>
-      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -50,15 +73,15 @@
   </header>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-menu glass-panel" id="mobile-menu">
-    <nav class="mobile-nav-links">
-      <a href="#home" class="mobile-nav-link">Home</a>
+  <div class="mobile-menu glass-panel" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-nav-link active">Home</a>
       <a href="#about" class="mobile-nav-link">About</a>
       <a href="#certifications" class="mobile-nav-link">Certifications</a>
       <a href="#projects" class="mobile-nav-link">Projects</a>
       <a href="#skills" class="mobile-nav-link">Skills</a>
       <a href="#contact" class="mobile-nav-link">Contact</a>
-      <a href="#contact" class="btn primary-btn" style="margin-top: 1rem;">Let's Connect</a>
+      <a href="#contact" class="btn primary-btn mobile-cta">Let's Connect</a>
     </nav>
   </div>
 
@@ -71,44 +94,51 @@
           <span>Second-Year Cybersecurity Student</span>
         </div>
         <h1 class="hero-title">
-          Hi, I'm <span class="accent-gradient">Ankit</span>
+          Hi, I'm <span class="accent-gradient">Ankit Makar</span>
         </h1>
         <p class="subtitle">
-          Cybersecurity enthusiast & developer building secure web applications, AI-powered intrusion detection systems, and exploring cloud security defense.
+          Cybersecurity student &amp; developer building modular SOC-in-a-Box platforms, real-time Android defense layers, AI-powered intrusion detection, and secure full-stack web apps.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn primary-btn">
             <span>Explore Projects</span>
-            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
           <a href="#certifications" class="btn glass-btn">
             <span>View Certifications</span>
           </a>
         </div>
         <div class="hero-meta">
-          <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Telangana, India</span>
-          <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Open for Internships & CTF Collabs</span>
+          <a href="https://maps.google.com/?q=Telangana,India" target="_blank" rel="noopener noreferrer" class="meta-item meta-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Telangana, India (SNIST)</span>
+          </a>
+          <a href="#contact" class="meta-item meta-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Open for Internships &amp; CTF Collabs</span>
+          </a>
         </div>
       </div>
 
       <!-- Hero Glass Card -->
       <div class="hero-card glass-card">
-        <div class="card-glass-glow"></div>
         <div class="hero-card-header">
           <div class="status-badge">
             <span class="dot live-pulse"></span>
-            Available for Internships
+            <span>Available for Internships</span>
           </div>
           <span class="terminal-tag">B.Tech 2nd Year</span>
         </div>
-        
+
         <div class="profile-highlight">
-          <div class="profile-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="profile-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
           </div>
           <div>
-            <h3 class="highlight-title">Cybersecurity & AI/ML</h3>
-            <p class="highlight-sub">Hands-on Security & Full-Stack Development</p>
+            <h2 class="highlight-title">Cybersecurity, SOC &amp; AI/ML</h2>
+            <p class="highlight-sub">Defensive Tooling, Network Forensics &amp; Full-Stack Dev</p>
           </div>
         </div>
 
@@ -118,16 +148,16 @@
             <span class="stat-label">Year B.Tech</span>
           </div>
           <div class="stat-box glass-stat">
-            <span class="stat-number">6+</span>
+            <span class="stat-number">14</span>
             <span class="stat-label">Certificates</span>
           </div>
           <div class="stat-box glass-stat">
-            <span class="stat-number">4+</span>
+            <span class="stat-number">7</span>
             <span class="stat-label">Projects</span>
           </div>
           <div class="stat-box glass-stat">
-            <span class="stat-number">CTF</span>
-            <span class="stat-label">Competitor</span>
+            <span class="stat-number">24h</span>
+            <span class="stat-label">CTF Labs</span>
           </div>
         </div>
 
@@ -135,16 +165,16 @@
           <span class="focus-heading">Current Key Focus Areas:</span>
           <ul class="hero-list">
             <li>
-              <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>AI Guard Dog:</strong> Real-time ML intrusion detection</span>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Project EYE:</strong> SOC-in-a-Box with AI Co-Pilot &amp; Prompt Safety</span>
             </li>
             <li>
-              <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>Phishing Detection:</strong> 600+ sample ML classification</span>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>PHALANX:</strong> Real-time Android call-bombing defense</span>
             </li>
             <li>
-              <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>Hands-on Labs:</strong> TryHackMe & CTF Challenges</span>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Hands-on Labs:</strong> TryHackMe, Wireshark &amp; 24h CTFs</span>
             </li>
           </ul>
         </div>
@@ -154,47 +184,53 @@
     <!-- About Section -->
     <section id="about" class="section">
       <div class="section-header text-center">
-        <span class="section-eyebrow">Background & Story</span>
+        <span class="section-eyebrow">Background &amp; Story</span>
         <h2 class="section-title">About Me</h2>
         <div class="title-bar"></div>
-        <p class="section-desc">Passionate about defensive security, anomaly detection, and building resilient software.</p>
+        <p class="section-desc">Passionate about defensive security, SOC engineering, network forensics, and building resilient software.</p>
       </div>
 
       <div class="about-grid">
         <div class="about-card glass-card">
-          <div class="card-icon-wrapper cyan-glow">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="card-icon-wrapper cyan-glow" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
           </div>
           <h3>Who I Am</h3>
           <p>
-            I am currently a <strong>second-year B.Tech student</strong> specializing in Cybersecurity. I have a deep passion for exploring how modern cyber attacks work and architecting defense mechanisms using intelligent machine learning models.
+            I am a <strong>second-year B.Tech student</strong> at Sreenidhi Institute of Science and Technology (SNIST) specializing in Cybersecurity. I explore how modern cyber attacks unfold and architect practical defense mechanisms using deterministic detection and intelligent AI/ML models.
           </p>
           <p>
-            My journey bridges theoretical security concepts with hands-on practice — solving CTF challenges, participating in university security programs (DefendX, CyberStrike'26), configuring intrusion detection models, and writing clean backend code.
+            My journey bridges theory with hands-on execution — competing in 24-hour CTFs (TRIVARNA CTF at LPU, CyberStrike '26), completing EC-Council Academia &amp; DefendX workshops, earning Google &amp; Coursera credentials, and building end-to-end security platforms.
           </p>
         </div>
 
         <div class="about-card glass-card">
-          <div class="card-icon-wrapper purple-glow">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 12l-4-4-4 4M12 16V8"/></svg>
+          <div class="card-icon-wrapper purple-glow" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M16 12l-4-4-4 4M12 16V8" />
+            </svg>
           </div>
           <h3>What I'm Actively Pursuing</h3>
           <ul class="bullet-list-custom">
             <li>
               <span class="bullet-dot"></span>
-              <div><strong>Advanced Threat Detection:</strong> Enhancing the AI Guard Dog intrusion detection system with multi-vector log analysis.</div>
+              <div><strong>SOC &amp; Threat Detection:</strong> Building <em>Project EYE</em> for multi-source log normalization, MITRE ATT&amp;CK mapping, event correlation, and prompt-injection-safe AI investigation.</div>
             </li>
             <li>
               <span class="bullet-dot"></span>
-              <div><strong>Cloud & Encryption Security:</strong> Mastering AWS security architecture, KMS encryption keys, and identity access control.</div>
+              <div><strong>Network Analysis &amp; Cloud Security:</strong> Deepening TCP/IP packet inspection in Wireshark, SIEM workflows, AWS KMS encryption, and Generative AI security.</div>
             </li>
             <li>
               <span class="bullet-dot"></span>
-              <div><strong>CTF & Ethical Hacking:</strong> Actively participating in college and global CTF competitions (Web exploitation, Cryptography, Forensics).</div>
+              <div><strong>CTF &amp; Digital Forensics:</strong> Competing in 24-hour Capture The Flag events and practicing steganography, network forensics, and web exploitation.</div>
             </li>
             <li>
               <span class="bullet-dot"></span>
-              <div><strong>Full-Stack Security:</strong> Building hardened APIs with Python (Flask/FastAPI) and secure frontend architectures.</div>
+              <div><strong>Full-Stack, Mobile &amp; Game Dev:</strong> Crafting FastAPI + React dashboards, Android privacy protection systems (<em>PHALANX</em>), and Godot mobile games.</div>
             </li>
           </ul>
         </div>
@@ -204,32 +240,174 @@
     <!-- Certifications & Achievements Section -->
     <section id="certifications" class="section">
       <div class="section-header text-center">
-        <span class="section-eyebrow">Credentials & Milestones</span>
-        <h2 class="section-title">Certifications & Achievements</h2>
+        <span class="section-eyebrow">Credentials &amp; Milestones</span>
+        <h2 class="section-title">Certifications &amp; Achievements</h2>
         <div class="title-bar"></div>
-        <p class="section-desc">Industry credentials, competition awards, and verified technical training.</p>
+        <p class="section-desc">Verified industry certifications, 24-hour CTF competitions, and hands-on cybersecurity workshops.</p>
       </div>
 
       <!-- Filter Controls -->
       <div class="filter-wrapper">
-        <div class="filter-tabs glass-panel" role="tablist">
-          <button class="filter-tab active" data-filter="all">All Credentials</button>
-          <button class="filter-tab" data-filter="cybersecurity">Cybersecurity</button>
-          <button class="filter-tab" data-filter="cloud">Cloud Security</button>
-          <button class="filter-tab" data-filter="ctf">Workshops & CTF</button>
+        <div class="filter-tabs glass-panel" role="tablist" aria-label="Filter certifications by category">
+          <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All (14)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="cybersecurity">Cybersecurity (7)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="cloud-ai">Cloud &amp; AI (2)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="ctf">Workshops &amp; CTF (5)</button>
         </div>
       </div>
 
       <div class="cert-grid">
-        <!-- Certificate 1: TryHackMe Pre-Security (Verified with Link & Cert No) -->
+        <!-- 1. Google Foundations of Cybersecurity -->
         <article class="cert-card glass-card" data-category="cybersecurity">
           <div class="cert-top">
-            <div class="issuer-badge thm-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v7c0 5.25 4.25 9.75 10 11 5.75-1.25 10-5.75 10-11V7l-10-5zm0 2.2l7.5 3.75v5.05c0 4.15-3.3 7.8-7.5 8.95-4.2-1.15-7.5-4.8-7.5-8.95V7.95L12 4.2zm-1 4.8v6h2V9h-2z"/></svg>
+            <div class="issuer-badge google-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
             <div class="cert-status-wrap">
               <span class="badge-status verified">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Coursera Verified
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">Google · Coursera</span>
+              <span class="cert-category-tag">Aug 23, 2026</span>
+            </div>
+            <h3 class="cert-title">Foundations of Cybersecurity</h3>
+            <p class="cert-desc">
+              Completed Google's foundational cybersecurity course covering core security principles, security controls, SIEM monitoring workflows, and common cyber attack vectors.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">Cybersecurity</span>
+              <span class="skill-mini-chip">Security Controls</span>
+              <span class="skill-mini-chip">SIEM</span>
+              <span class="skill-mini-chip">Cyber Attacks</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">ID:</span>
+              <code class="cert-id">WI872K8JKC9V</code>
+              <button type="button" class="copy-btn" data-copy="WI872K8JKC9V" title="Copy Certificate ID" aria-label="Copy Certificate ID WI872K8JKC9V">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/WI872K8JKC9V" target="_blank" rel="noopener noreferrer" class="cert-action-btn primary-cert-link">
+              <span>Verify Proof</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Wireshark for Beginners: TCP/IP Protocol Fundamentals -->
+        <article class="cert-card glass-card" data-category="cybersecurity">
+          <div class="cert-top">
+            <div class="issuer-badge wireshark-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status verified">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Coursera Verified
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">Coursera</span>
+              <span class="cert-category-tag">Sep 8, 2026</span>
+            </div>
+            <h3 class="cert-title">Wireshark for Beginners: TCP/IP Protocol Fundamentals</h3>
+            <p class="cert-desc">
+              Hands-on packet capture and protocol inspection training focused on analyzing TCP/IP traffic, HTTP web server interactions, network monitoring, and anomaly triage.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">TCP/IP</span>
+              <span class="skill-mini-chip">Network Analysis</span>
+              <span class="skill-mini-chip">Network Protocols</span>
+              <span class="skill-mini-chip">Network Monitoring</span>
+              <span class="skill-mini-chip">Web Servers</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">ID:</span>
+              <code class="cert-id">TOH63KHH08HL</code>
+              <button type="button" class="copy-btn" data-copy="TOH63KHH08HL" title="Copy Certificate ID" aria-label="Copy Certificate ID TOH63KHH08HL">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/TOH63KHH08HL" target="_blank" rel="noopener noreferrer" class="cert-action-btn primary-cert-link">
+              <span>Verify Proof</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. Google Cloud: Introduction to Generative AI -->
+        <article class="cert-card glass-card" data-category="cloud-ai">
+          <div class="cert-top">
+            <div class="issuer-badge gcp-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-1.1"/><path d="M8 8V6a4 4 0 0 1 4-4"/><circle cx="12" cy="14" r="4"/><path d="M12 18v4M8 20h8"/></svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status cloud-cert">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Google Cloud Verified
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">Google Cloud · Coursera</span>
+              <span class="cert-category-tag">Sep 24, 2026</span>
+            </div>
+            <h3 class="cert-title">Introduction to Generative AI</h3>
+            <p class="cert-desc">
+              Issued by Google Cloud via Coursera. Explores Generative AI architectures, how large models differ from traditional ML/deep learning, and responsible AI fundamentals.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">Generative AI</span>
+              <span class="skill-mini-chip">Artificial Intelligence</span>
+              <span class="skill-mini-chip">Deep Learning</span>
+              <span class="skill-mini-chip">AI Literacy</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">ID:</span>
+              <code class="cert-id">Y2AJ5C9Y9PZ7</code>
+              <button type="button" class="copy-btn" data-copy="Y2AJ5C9Y9PZ7" title="Copy Certificate ID" aria-label="Copy Certificate ID Y2AJ5C9Y9PZ7">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/Y2AJ5C9Y9PZ7" target="_blank" rel="noopener noreferrer" class="cert-action-btn primary-cert-link">
+              <span>Verify Proof</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. TryHackMe Pre-Security -->
+        <article class="cert-card glass-card" data-category="cybersecurity">
+          <div class="cert-top">
+            <div class="issuer-badge thm-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2L2 7v7c0 5.25 4.25 9.75 10 11 5.75-1.25 10-5.75 10-11V7l-10-5zm0 2.2l7.5 3.75v5.05c0 4.15-3.3 7.8-7.5 8.95-4.2-1.15-7.5-4.8-7.5-8.95V7.95L12 4.2zm-1 4.8v6h2V9h-2z" />
+              </svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status verified">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 Official Verification
               </span>
             </div>
@@ -238,133 +416,259 @@
           <div class="cert-body">
             <div class="cert-meta-row">
               <span class="issuer-name">TryHackMe</span>
-              <span class="cert-category-tag">Pre-Security Learning Path</span>
+              <span class="cert-category-tag">Pre-Security Path</span>
             </div>
-            <h3 class="cert-title">TryHackMe Pre-Security Certificate</h3>
+            <h3 class="cert-title">TryHackMe Pre-Security Learning Path</h3>
             <p class="cert-desc">
-              Comprehensive foundational certification covering core networking concepts, web application basics, Linux terminal fundamentals, and Windows security essentials.
+              Foundational certification covering core networking concepts, web application mechanics, Linux terminal fundamentals, and Windows security essentials.
             </p>
-
             <div class="skills-covered">
               <span class="skill-mini-chip">Network Fundamentals</span>
               <span class="skill-mini-chip">How Web Works</span>
-              <span class="skill-mini-chip">Linux Fundamentals</span>
+              <span class="skill-mini-chip">Linux Basics</span>
               <span class="skill-mini-chip">Windows Security</span>
             </div>
           </div>
 
           <div class="cert-footer">
             <div class="cert-id-container">
-              <span class="id-label">Cert No:</span>
-              <code class="cert-id" id="thm-id">THM-93563EWFI1</code>
-              <button class="copy-btn" onclick="copyCertId('THM-93563EWFI1', this)" title="Copy Certificate ID" aria-label="Copy Certificate ID">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="id-label">ID:</span>
+              <code class="cert-id">THM-93563EWFI1</code>
+              <button type="button" class="copy-btn" data-copy="THM-93563EWFI1" title="Copy Certificate ID" aria-label="Copy Certificate ID THM-93563EWFI1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
             </div>
             <a href="https://tryhackme.com/certificate/THM-93563EWFI1" target="_blank" rel="noopener noreferrer" class="cert-action-btn primary-cert-link">
               <span>Verify Proof</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
         </article>
 
-        <!-- Certificate 2: DefendX - 5-Day Student Development Program -->
+        <!-- 5. TRIVARNA CTF -->
         <article class="cert-card glass-card" data-category="ctf">
           <div class="cert-top">
-            <div class="issuer-badge defendx-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <div class="issuer-badge ctf-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
             </div>
             <div class="cert-status-wrap">
               <span class="badge-status honor">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                SDP Certificate
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                24-Hour CTF
               </span>
             </div>
           </div>
 
           <div class="cert-body">
             <div class="cert-meta-row">
-              <span class="issuer-name">CSE (Cyber Security) · SNIST</span>
-              <span class="cert-category-tag">Oct 14-18, 2025</span>
+              <span class="issuer-name">ASTITWAM · LPU</span>
+              <span class="cert-category-tag">Capture The Flag</span>
             </div>
-            <h3 class="cert-title">5-Day Student Development Program – "DefendX"</h3>
+            <h3 class="cert-title">TRIVARNA CTF — 24-Hour Capture The Flag</h3>
             <p class="cert-desc">
-              Organized by Department of CSE (Cyber Security) with Cyber Security Club – SNIST & CyberTech Defenders at Sreenidhi Institute of Science and Technology. Hands-on defensive strategies and industry tooling.
+              Competed in TRIVARNA CTF, an intensive 24-hour Capture The Flag cybersecurity competition conducted by ASTITWAM at Lovely Professional University (LPU).
             </p>
-
             <div class="skills-covered">
-              <span class="skill-mini-chip">Defensive Security</span>
-              <span class="skill-mini-chip">CyberTech Tools</span>
-              <span class="skill-mini-chip">Threat Analysis</span>
-              <span class="skill-mini-chip">SNIST Workshop</span>
+              <span class="skill-mini-chip">24h CTF Competition</span>
+              <span class="skill-mini-chip">Security Challenges</span>
+              <span class="skill-mini-chip">Forensics &amp; Web</span>
+              <span class="skill-mini-chip">ASTITWAM LPU</span>
             </div>
           </div>
 
           <div class="cert-footer">
             <div class="cert-id-container">
               <span class="id-label">Credential:</span>
-              <span class="linkedin-tag">Available on LinkedIn</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
             </div>
             <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
               <span>View on LinkedIn</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
         </article>
 
-        <!-- Certificate 3: TECHNIDHI 2026 Presents CyberStrike'26 CTF -->
+        <!-- 6. Steganography & Network Forensics Workshop (EC-Council Academia @ SNIST) -->
         <article class="cert-card glass-card" data-category="ctf">
           <div class="cert-top">
-            <div class="issuer-badge ctf-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <div class="issuer-badge eccouncil-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </div>
             <div class="cert-status-wrap">
               <span class="badge-status honor">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                CTF Participation
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Hands-On Workshop
               </span>
             </div>
           </div>
 
           <div class="cert-body">
             <div class="cert-meta-row">
-              <span class="issuer-name">Technidhi 2026 · SNIST</span>
-              <span class="cert-category-tag">July 9-11, 2026</span>
+              <span class="issuer-name">EC-Council Academia · SNIST</span>
+              <span class="cert-category-tag">Campus Workshop</span>
             </div>
-            <h3 class="cert-title">Technidhi 2026 Presents CyberStrike '26</h3>
+            <h3 class="cert-title">Steganography &amp; Network Forensics Workshop</h3>
             <p class="cert-desc">
-              Annual intercollegiate technical festival organized by Sreenidhi Institute of Science and Technology. Solved CTF challenges spanning web exploitation, cryptographic analysis, forensics, and OSINT.
+              Hands-on cybersecurity workshop held under the EC-Council Academia initiative at Sreenidhi Institute of Science and Technology (SNIST), focusing on hidden payload extraction and network forensics.
             </p>
-
             <div class="skills-covered">
-              <span class="skill-mini-chip">Web Exploitation</span>
-              <span class="skill-mini-chip">Cryptography</span>
-              <span class="skill-mini-chip">Forensics</span>
-              <span class="skill-mini-chip">Reverse Engineering</span>
+              <span class="skill-mini-chip">Steganography</span>
+              <span class="skill-mini-chip">Network Forensics</span>
+              <span class="skill-mini-chip">EC-Council Academia</span>
+              <span class="skill-mini-chip">SNIST</span>
             </div>
           </div>
 
           <div class="cert-footer">
             <div class="cert-id-container">
               <span class="id-label">Credential:</span>
-              <span class="linkedin-tag">Available on LinkedIn</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
             </div>
             <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
               <span>View on LinkedIn</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
         </article>
 
-        <!-- Certificate 4: AWS Security – Encryption Fundamentals -->
-        <article class="cert-card glass-card" data-category="cloud">
+        <!-- 7. Navigating and Building – Future-Ready, Future-Proof Careers in Cybersecurity -->
+        <article class="cert-card glass-card" data-category="ctf">
           <div class="cert-top">
-            <div class="issuer-badge aws-badge">
+            <div class="issuer-badge defendx-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status honor">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                SNIST Seminar
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">SNIST</span>
+              <span class="cert-category-tag">Career &amp; Industry</span>
+            </div>
+            <h3 class="cert-title">Navigating &amp; Building – Future-Ready, Future-Proof Careers in Cybersecurity</h3>
+            <p class="cert-desc">
+              Industry cybersecurity session hosted at Sreenidhi Institute of Science and Technology (SNIST), exploring evolving threat landscapes and career pathways in modern security engineering.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">Cybersecurity Strategy</span>
+              <span class="skill-mini-chip">Security Domains</span>
+              <span class="skill-mini-chip">Career Readiness</span>
+              <span class="skill-mini-chip">SNIST</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">Credential:</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
+            </div>
+            <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
+              <span>View on LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 8. Cybersecurity Certificate (Tech Mahindra & Skill India Digital) -->
+        <article class="cert-card glass-card" data-category="cybersecurity">
+          <div class="cert-top">
+            <div class="issuer-badge hp-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status verified">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Skill India Digital
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">Tech Mahindra · Skill India</span>
+              <span class="cert-category-tag">Industry Program</span>
+            </div>
+            <h3 class="cert-title">Cybersecurity Certificate</h3>
+            <p class="cert-desc">
+              Completed the industry-aligned Cybersecurity certification offered jointly by Tech Mahindra and Skill India Digital, strengthening core defensive and cyber hygiene competencies.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">Cybersecurity</span>
+              <span class="skill-mini-chip">Threat Prevention</span>
+              <span class="skill-mini-chip">Tech Mahindra</span>
+              <span class="skill-mini-chip">Skill India Digital</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">Credential:</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
+            </div>
+            <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
+              <span>View on LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 9. Information Security Analyst Course (IT-ITeS SSC & Skill India Digital) -->
+        <article class="cert-card glass-card" data-category="cybersecurity">
+          <div class="cert-top">
+            <div class="issuer-badge google-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status verified">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Skill India Digital
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">IT-ITeS SSC · Skill India</span>
+              <span class="cert-category-tag">Role Certification</span>
+            </div>
+            <h3 class="cert-title">Information Security Analyst Course</h3>
+            <p class="cert-desc">
+              Completed the Information Security Analyst curriculum by IT-ITeS Sector Skills Council (NASSCOM) and Skill India Digital, focusing on risk analysis, incident handling, and infosec operations.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">InfoSec Analysis</span>
+              <span class="skill-mini-chip">Risk Assessment</span>
+              <span class="skill-mini-chip">IT-ITeS SSC</span>
+              <span class="skill-mini-chip">Skill India Digital</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">Credential:</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
+            </div>
+            <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
+              <span>View on LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 10. AWS Security – Encryption Fundamentals -->
+        <article class="cert-card glass-card" data-category="cloud-ai">
+          <div class="cert-top">
+            <div class="issuer-badge aws-badge" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"/></svg>
             </div>
             <div class="cert-status-wrap">
               <span class="badge-status cloud-cert">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 AWS Training
               </span>
             </div>
@@ -373,17 +677,16 @@
           <div class="cert-body">
             <div class="cert-meta-row">
               <span class="issuer-name">Amazon Web Services</span>
-              <span class="cert-category-tag">Completed March 08, 2026</span>
+              <span class="cert-category-tag">Mar 08, 2026</span>
             </div>
             <h3 class="cert-title">AWS Security – Encryption Fundamentals</h3>
             <p class="cert-desc">
-              Issued by AWS Training & Certification (Director Michelle Vaz). Covers envelope encryption, AWS Key Management Service (KMS), symmetric & asymmetric cryptographic operations, and protecting cloud data at rest & transit.
+              Issued by AWS Training &amp; Certification. Covers envelope encryption, AWS Key Management Service (KMS), symmetric &amp; asymmetric ciphers, and protecting cloud data at rest &amp; in transit.
             </p>
-
             <div class="skills-covered">
               <span class="skill-mini-chip">AWS KMS</span>
               <span class="skill-mini-chip">Envelope Encryption</span>
-              <span class="skill-mini-chip">Symmetric / Asymmetric Ciphers</span>
+              <span class="skill-mini-chip">Cryptography</span>
               <span class="skill-mini-chip">Cloud Security</span>
             </div>
           </div>
@@ -391,68 +694,24 @@
           <div class="cert-footer">
             <div class="cert-id-container">
               <span class="id-label">Credential:</span>
-              <span class="linkedin-tag">Available on LinkedIn</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
             </div>
             <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
               <span>View on LinkedIn</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
         </article>
 
-        <!-- Certificate 5: HP LIFE Introduction to Cybersecurity Awareness -->
+        <!-- 11. TryHackMe Byte Lotus - Hacker Holidays -->
         <article class="cert-card glass-card" data-category="cybersecurity">
           <div class="cert-top">
-            <div class="issuer-badge hp-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
-            </div>
-            <div class="cert-status-wrap">
-              <span class="badge-status verified">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                Presented Mar 6, 2026
-              </span>
-            </div>
-          </div>
-
-          <div class="cert-body">
-            <div class="cert-meta-row">
-              <span class="issuer-name">HP LIFE Foundation</span>
-              <span class="cert-category-tag">Cyber Hygiene & Defense</span>
-            </div>
-            <h3 class="cert-title">HP LIFE: Introduction to Cybersecurity Awareness</h3>
-            <p class="cert-desc">
-              Issued by HP LIFE Foundation (Executive Director Michele Malejki). Learned common cybersecurity threats, proactive risk assessment, identifying social engineering/phishing vectors, and enterprise data hygiene.
-            </p>
-
-            <div class="skills-covered">
-              <span class="skill-mini-chip">Common Cyber Threats</span>
-              <span class="skill-mini-chip">Social Engineering Defense</span>
-              <span class="skill-mini-chip">Data Safety</span>
-              <span class="skill-mini-chip">HP Foundation</span>
-            </div>
-          </div>
-
-          <div class="cert-footer">
-            <div class="cert-id-container">
-              <span class="id-label">Credential:</span>
-              <span class="linkedin-tag">Available on LinkedIn</span>
-            </div>
-            <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
-              <span>View on LinkedIn</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Certificate 6: TryHackMe Byte Lotus - Hacker Holidays -->
-        <article class="cert-card glass-card" data-category="cybersecurity">
-          <div class="cert-top">
-            <div class="issuer-badge thm-badge">
+            <div class="issuer-badge thm-badge" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v7c0 5.25 4.25 9.75 10 11 5.75-1.25 10-5.75 10-11V7l-10-5zm0 2.2l7.5 3.75v5.05c0 4.15-3.3 7.8-7.5 8.95-4.2-1.15-7.5-4.8-7.5-8.95V7.95L12 4.2zm-1 4.8v6h2V9h-2z"/></svg>
             </div>
             <div class="cert-status-wrap">
               <span class="badge-status verified">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 Issued Aug 11, 2026
               </span>
             </div>
@@ -465,13 +724,12 @@
             </div>
             <h3 class="cert-title">TryHackMe: Byte Lotus Challenge Completion</h3>
             <p class="cert-desc">
-              Checked into the Byte Lotus during the Hacker Holidays 2026 program, rooting rooms and solving practical multi-stage penetration testing challenges.
+              Completed the Byte Lotus challenge during the Hacker Holidays 2026 program, rooting rooms and solving practical multi-stage penetration testing labs.
             </p>
-
             <div class="skills-covered">
               <span class="skill-mini-chip">Privilege Escalation</span>
               <span class="skill-mini-chip">Hands-on Pentesting</span>
-              <span class="skill-mini-chip">Root Flag Hunting</span>
+              <span class="skill-mini-chip">Flag Hunting</span>
               <span class="skill-mini-chip">Byte Lotus</span>
             </div>
           </div>
@@ -479,11 +737,142 @@
           <div class="cert-footer">
             <div class="cert-id-container">
               <span class="id-label">Credential:</span>
-              <span class="linkedin-tag">Available on LinkedIn</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
             </div>
             <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
               <span>View on LinkedIn</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 12. HP LIFE Introduction to Cybersecurity Awareness -->
+        <article class="cert-card glass-card" data-category="cybersecurity">
+          <div class="cert-top">
+            <div class="issuer-badge hp-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" />
+              </svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status verified">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Mar 6, 2026
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">HP LIFE Foundation</span>
+              <span class="cert-category-tag">Cyber Hygiene</span>
+            </div>
+            <h3 class="cert-title">HP LIFE: Introduction to Cybersecurity Awareness</h3>
+            <p class="cert-desc">
+              Issued by HP LIFE Foundation. Learned common cybersecurity threats, proactive risk assessment, identifying social engineering/phishing vectors, and enterprise data safety.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">Cyber Threats</span>
+              <span class="skill-mini-chip">Social Engineering Defense</span>
+              <span class="skill-mini-chip">Data Safety</span>
+              <span class="skill-mini-chip">Incident Awareness</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">Credential:</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
+            </div>
+            <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
+              <span>View on LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 13. TECHNIDHI 2026 Presents CyberStrike '26 -->
+        <article class="cert-card glass-card" data-category="ctf">
+          <div class="cert-top">
+            <div class="issuer-badge ctf-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status honor">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                CTF Participation
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">Technidhi 2026 · SNIST</span>
+              <span class="cert-category-tag">July 9–11, 2026</span>
+            </div>
+            <h3 class="cert-title">Technidhi 2026 Presents CyberStrike '26</h3>
+            <p class="cert-desc">
+              Intercollegiate technical festival at Sreenidhi Institute of Science and Technology. Solved CTF challenges spanning web exploitation, cryptography, forensics, and OSINT.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">Web Exploitation</span>
+              <span class="skill-mini-chip">Cryptography</span>
+              <span class="skill-mini-chip">Forensics</span>
+              <span class="skill-mini-chip">Reverse Engineering</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">Credential:</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
+            </div>
+            <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
+              <span>View on LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 14. DefendX - 5-Day Student Development Program -->
+        <article class="cert-card glass-card" data-category="ctf">
+          <div class="cert-top">
+            <div class="issuer-badge defendx-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="cert-status-wrap">
+              <span class="badge-status honor">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                SDP Certificate
+              </span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="issuer-name">CSE (Cyber Security) · SNIST</span>
+              <span class="cert-category-tag">Oct 14–18, 2025</span>
+            </div>
+            <h3 class="cert-title">5-Day Student Development Program – "DefendX"</h3>
+            <p class="cert-desc">
+              Organized by Department of CSE (Cyber Security) with Cyber Security Club – SNIST &amp; CyberTech Defenders. Hands-on defensive strategies and industry tooling.
+            </p>
+            <div class="skills-covered">
+              <span class="skill-mini-chip">Defensive Security</span>
+              <span class="skill-mini-chip">CyberTech Tools</span>
+              <span class="skill-mini-chip">Threat Analysis</span>
+              <span class="skill-mini-chip">SNIST Workshop</span>
+            </div>
+          </div>
+
+          <div class="cert-footer">
+            <div class="cert-id-container">
+              <span class="id-label">Credential:</span>
+              <span class="linkedin-tag">Verified on LinkedIn</span>
+            </div>
+            <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="cert-action-btn">
+              <span>View on LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
         </article>
@@ -496,47 +885,101 @@
         <span class="section-eyebrow">Featured Work</span>
         <h2 class="section-title">Projects</h2>
         <div class="title-bar"></div>
-        <p class="section-desc">Selected applications in cybersecurity, machine learning, and secure web development.</p>
+        <p class="section-desc">End-to-end security platforms, Android privacy defenses, AI/ML prototypes, and mobile game development.</p>
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1: AI Guard Dog -->
+        <!-- Project 1 (Featured): Project EYE — SOC-in-a-Box -->
+        <article class="project-card glass-card project-card--featured">
+          <div class="project-header">
+            <div>
+              <span class="project-num">01 · FLAGSHIP SOC PLATFORM</span>
+              <h3 class="project-title">Project EYE — SOC-in-a-Box</h3>
+            </div>
+            <span class="tag">FastAPI · React · TypeScript · AI Safety</span>
+          </div>
+          <p class="project-desc">
+            An end-to-end, modular, security-focused SOC-in-a-Box platform designed for collecting security telemetry, parsing and normalizing heterogeneous logs, running deterministic detection &amp; correlation rules, managing alert/incident lifecycles, and providing AI-assisted investigation with strict prompt-injection defenses.
+          </p>
+          <ul class="project-points project-points--two-col">
+            <li><strong>Multi-Source Ingestion Pipeline:</strong> Normalizes Syslog (RFC 3164/5424), Linux <code>auth.log</code>, Windows Security Events, Nginx/Apache logs, and custom JSON telemetry.</li>
+            <li><strong>Deterministic Detection &amp; Correlation:</strong> Rule-based sliding time-window thresholds, IOC matching, MITRE ATT&amp;CK matrix mapping, and multi-stage incident correlation across IPs, users, and hosts.</li>
+            <li><strong>AI Investigation Co-Pilot &amp; Prompt Safety:</strong> Pluggable LLM layer (Gemini, OpenAI, Claude, or Local Heuristic SOC AI) with untrusted log boundary isolation, strict JSON schema validation, and safety guardrails.</li>
+            <li><strong>Cyber Analyst Dashboard &amp; RBAC:</strong> High-contrast React, TypeScript, Tailwind CSS, Lucide &amp; Recharts UI with fine-grained permissions (<code>admin</code>, <code>soc_analyst</code>, <code>viewer</code>) and immutable audit logging.</li>
+          </ul>
+          <div class="project-footer">
+            <a href="https://github.com/ankitmakar/Project-EYE" target="_blank" rel="noopener noreferrer" class="text-link with-arrow">
+              <span>View Source on GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="pill pill-deployed">SOC Platform</span>
+          </div>
+        </article>
+
+        <!-- Project 2: PHALANX -->
         <article class="project-card glass-card">
           <div class="project-header">
             <div>
-              <span class="project-num">01</span>
+              <span class="project-num">02</span>
+              <h3 class="project-title">PHALANX — Intelligent Call-Bombing &amp; Flood Protection</h3>
+            </div>
+            <span class="tag">Android · Real-Time Defense · Privacy</span>
+          </div>
+          <p class="project-desc">
+            An Android-first personal call-behavior defense layer that identifies abnormal incoming call bursts (call bombing / call floods) in real time, preserves access for legitimate callers, and enforces configurable, explainable policies.
+          </p>
+          <ul class="project-points">
+            <li>Detects abnormal incoming call-burst and flood patterns in real time.</li>
+            <li>Preserves uninterrupted access for trusted and saved contacts.</li>
+            <li>Enforces privacy-first, transparent, and user-configurable protection policies.</li>
+          </ul>
+          <div class="project-footer">
+            <a href="https://github.com/ankitmakar/PHALANX" target="_blank" rel="noopener noreferrer" class="text-link with-arrow">
+              <span>View Source on GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="pill pill-active">Android Defense</span>
+          </div>
+        </article>
+
+        <!-- Project 3: AI Guard Dog -->
+        <article class="project-card glass-card">
+          <div class="project-header">
+            <div>
+              <span class="project-num">03</span>
               <h3 class="project-title">AI Guard Dog – Intrusion Detection</h3>
             </div>
             <span class="tag">Python · ML · Security</span>
           </div>
           <p class="project-desc">
-            An intelligent intrusion detection system (IDS) utilizing machine learning to analyze network flows and user activity logs in real-time, isolating anomalous signatures and potential unauthorized penetration attempts.
+            An intelligent intrusion detection system (IDS) utilizing machine learning to analyze network flows and user activity logs in real time, isolating anomalous signatures and potential unauthorized penetration attempts.
           </p>
           <ul class="project-points">
-            <li>Preprocessed network traffic CSV datasets & user behavior telemetry.</li>
+            <li>Preprocessed network traffic CSV datasets &amp; user behavior telemetry.</li>
             <li>Engineered anomaly detection classifiers to flag suspicious connection spikes.</li>
-            <li>Designed interactive dashboard views for visualizing threat alerts and incident severity.</li>
+            <li>Designed interactive dashboard views for visualizing threat alerts and severity.</li>
           </ul>
           <div class="project-footer">
-            <a href="https://github.com/ankitmakar/ShadowBytes-AI-Guard-Dogs/tree/master" target="_blank" rel="noopener noreferrer" class="text-link with-arrow">
+            <a href="https://github.com/ankitmakar/ShadowBytes-AI-Guard-Dogs/tree/master" target="_blank"
+              rel="noopener noreferrer" class="text-link with-arrow">
               <span>View Source on GitHub</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <span class="pill pill-active">In Active Development</span>
           </div>
         </article>
 
-        <!-- Project 2: Phishing Detection Prototype -->
+        <!-- Project 4: Phishing Detection Prototype -->
         <article class="project-card glass-card">
           <div class="project-header">
             <div>
-              <span class="project-num">02</span>
+              <span class="project-num">04</span>
               <h3 class="project-title">Phishing URL Detection Prototype</h3>
             </div>
             <span class="tag">Python · ML · Threat Intel</span>
           </div>
           <p class="project-desc">
-            An AI-driven URL classification prototype trained to identify typosquatting, deceptive domain characteristics, and zero-day malicious phishing URLs before victims are compromised.
+            An AI-driven URL classification prototype trained to identify typosquatting, deceptive domain characteristics, and zero-day malicious phishing URLs before users are compromised.
           </p>
           <ul class="project-points">
             <li>Trained on a curated dataset of 600+ benign and phishing URL samples.</li>
@@ -544,25 +987,26 @@
             <li>Clean and streamlined interface enabling quick URL verification checks.</li>
           </ul>
           <div class="project-footer">
-            <a href="https://github.com/ankitmakar/Phishing-url-detector" target="_blank" rel="noopener noreferrer" class="text-link with-arrow">
+            <a href="https://github.com/ankitmakar/Phishing-url-detector" target="_blank" rel="noopener noreferrer"
+              class="text-link with-arrow">
               <span>View Source on GitHub</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <span class="pill pill-active">In Active Development</span>
           </div>
         </article>
 
-        <!-- Project 3: AI Mock Interview Coach -->
+        <!-- Project 5: AI Mock Interview Coach -->
         <article class="project-card glass-card">
           <div class="project-header">
             <div>
-              <span class="project-num">03</span>
+              <span class="project-num">05</span>
               <h3 class="project-title">AI Based Mock Interview Coach</h3>
             </div>
             <span class="tag">Python · OpenAI · NLP</span>
           </div>
           <p class="project-desc">
-            An interactive conversational AI platform that prepares students and job seekers for technical & behavioral interviews through simulated dialogue and real-time constructive feedback.
+            An interactive conversational AI platform that prepares students and job seekers for technical &amp; behavioral interviews through simulated dialogue and real-time constructive feedback.
           </p>
           <ul class="project-points">
             <li>Powered by OpenAI API to generate realistic situational prompts.</li>
@@ -570,35 +1014,62 @@
             <li>Stores user session records to track progress over time.</li>
           </ul>
           <div class="project-footer">
-            <a href="https://github.com/ankitmakar/ai-interview-coach" target="_blank" rel="noopener noreferrer" class="text-link with-arrow">
+            <a href="https://github.com/ankitmakar/ai-interview-coach" target="_blank" rel="noopener noreferrer"
+              class="text-link with-arrow">
               <span>View Source on GitHub</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <span class="pill pill-active">In Active Development</span>
           </div>
         </article>
 
-        <!-- Project 4: Glassmorphic Developer Portfolio -->
+        <!-- Project 6: Dodge Ball Mobile Game -->
         <article class="project-card glass-card">
           <div class="project-header">
             <div>
-              <span class="project-num">04</span>
-              <h3 class="project-title">Glassmorphic Developer Portfolio</h3>
+              <span class="project-num">06</span>
+              <h3 class="project-title">Dodge Ball — Mobile Arcade Game</h3>
             </div>
-            <span class="tag">HTML · Modern CSS · JavaScript</span>
+            <span class="tag">Godot · Android Studio · Mobile Game</span>
           </div>
           <p class="project-desc">
-            A fast, responsive single-page cybersecurity portfolio crafted with high-end glassmorphism styling, interactive certificate filtering, and ambient background animations.
+            My first GUI mobile game built with the Godot game engine and packaged for Android phones using Android Studio, delivering responsive touch movement and fast-paced arcade dodging mechanics.
           </p>
           <ul class="project-points">
-            <li>Multi-layered frosted glass aesthetic with backdrop filters and glowing orbs.</li>
-            <li>Fully responsive with mobile drawer navigation and smooth section spies.</li>
-            <li>Interactive certification copy actions and category filter tabs.</li>
+            <li>Built from scratch using Godot Engine with custom 2D GUI and collision physics.</li>
+            <li>Configured Android exports and phone compatibility through Android Studio.</li>
+            <li>First milestone project exploring mobile game loops and responsive UX.</li>
+          </ul>
+          <div class="project-footer">
+            <a href="https://github.com/ankitmakar/First-Game" target="_blank" rel="noopener noreferrer" class="text-link with-arrow">
+              <span>View Source on GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="pill pill-deployed">First Game</span>
+          </div>
+        </article>
+
+        <!-- Project 7: Glassmorphic Developer Portfolio -->
+        <article class="project-card glass-card">
+          <div class="project-header">
+            <div>
+              <span class="project-num">07</span>
+              <h3 class="project-title">Glassmorphic Developer Portfolio</h3>
+            </div>
+            <span class="tag">HTML5 · Modern CSS · JavaScript</span>
+          </div>
+          <p class="project-desc">
+            A fast, responsive single-page cybersecurity portfolio crafted with multi-layered glassmorphism styling, interactive certificate filtering, and smooth cross-device navigation.
+          </p>
+          <ul class="project-points">
+            <li>Multi-layered frosted glass aesthetic with backdrop filters and ambient orbs.</li>
+            <li>Responsive across mobile, tablet, and desktop with zero horizontal overflow.</li>
+            <li>Interactive credential filtering, clipboard copy actions, and scroll spy.</li>
           </ul>
           <div class="project-footer">
             <a href="#home" class="text-link with-arrow">
-              <span>Live Site (Current)</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span>Back to Top (Live Site)</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <span class="pill pill-deployed">Deployed</span>
           </div>
@@ -610,92 +1081,109 @@
     <section id="skills" class="section">
       <div class="section-header text-center">
         <span class="section-eyebrow">Technical Competencies</span>
-        <h2 class="section-title">Skills & Technologies</h2>
+        <h2 class="section-title">Skills &amp; Technologies</h2>
         <div class="title-bar"></div>
-        <p class="section-desc">Languages, tools, security frameworks, and platforms in my toolkit.</p>
+        <p class="section-desc">Languages, cybersecurity tools, network forensics utilities, AI frameworks, and development platforms.</p>
       </div>
 
       <div class="skills-grid">
-        <!-- Column 1: Languages -->
+        <!-- Column 1: Languages & Web -->
         <div class="skills-column glass-card">
           <div class="skill-col-header">
-            <div class="card-icon-wrapper cyan-glow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <div class="card-icon-wrapper cyan-glow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
             </div>
-            <h3>Languages</h3>
+            <h3>Languages &amp; Web</h3>
           </div>
           <ul class="chip-list">
             <li class="chip">Python</li>
+            <li class="chip">TypeScript</li>
             <li class="chip">JavaScript (ES6+)</li>
             <li class="chip">HTML5</li>
-            <li class="chip">CSS3 / Vanilla CSS</li>
+            <li class="chip">CSS3 / Tailwind CSS</li>
             <li class="chip">SQL Basics</li>
             <li class="chip">Bash Scripting</li>
+            <li class="chip">GDScript</li>
           </ul>
         </div>
 
-        <!-- Column 2: Security & SOC Tools -->
+        <!-- Column 2: Security, SOC & Forensics -->
         <div class="skills-column glass-card">
           <div class="skill-col-header">
-            <div class="card-icon-wrapper purple-glow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div class="card-icon-wrapper purple-glow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
             </div>
-            <h3>Security & Tools</h3>
+            <h3>Security, SOC &amp; Tools</h3>
           </div>
           <ul class="chip-list">
-            <li class="chip">Intrusion Detection</li>
-            <li class="chip">Anomaly Detection</li>
-            <li class="chip">Wireshark</li>
-            <li class="chip">Burp Suite</li>
-            <li class="chip">Nmap</li>
-            <li class="chip">TryHackMe Labs</li>
-            <li class="chip">CTF Problem Solving</li>
-            <li class="chip">SOC Workflows</li>
+            <li class="chip">SIEM &amp; Log Analysis</li>
+            <li class="chip">Security Controls</li>
+            <li class="chip">MITRE ATT&amp;CK</li>
+            <li class="chip">Intrusion &amp; Anomaly Detection</li>
+            <li class="chip">Wireshark (TCP/IP)</li>
+            <li class="chip">Network Monitoring &amp; Analysis</li>
+            <li class="chip">Steganography &amp; Forensics</li>
+            <li class="chip">Burp Suite &amp; Nmap</li>
+            <li class="chip">TryHackMe &amp; CTFs</li>
           </ul>
         </div>
 
-        <!-- Column 3: Frameworks & Cloud -->
+        <!-- Column 3: Frameworks, AI & Platforms -->
         <div class="skills-column glass-card">
           <div class="skill-col-header">
-            <div class="card-icon-wrapper emerald-glow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <div class="card-icon-wrapper emerald-glow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                <line x1="6" y1="6" x2="6.01" y2="6" />
+                <line x1="6" y1="18" x2="6.01" y2="18" />
+              </svg>
             </div>
-            <h3>Backend & Cloud</h3>
+            <h3>Frameworks, AI &amp; Platforms</h3>
           </div>
           <ul class="chip-list">
-            <li class="chip">Flask</li>
             <li class="chip">FastAPI</li>
-            <li class="chip">AWS KMS & Encryption</li>
-            <li class="chip">Git & GitHub</li>
-            <li class="chip">VS Code</li>
+            <li class="chip">React &amp; Recharts</li>
+            <li class="chip">Flask</li>
+            <li class="chip">Generative AI &amp; Prompt Safety</li>
+            <li class="chip">Deep Learning / ML</li>
+            <li class="chip">AWS KMS &amp; Cloud Security</li>
+            <li class="chip">Godot Engine</li>
+            <li class="chip">Android Studio</li>
+            <li class="chip">Git &amp; GitHub</li>
             <li class="chip">Linux / CLI</li>
-            <li class="chip">REST APIs</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section (Focused & Clean, Without the Form) -->
+    <!-- Contact Section -->
     <section id="contact" class="section">
       <div class="section-header text-center">
         <span class="section-eyebrow">Get In Touch</span>
         <h2 class="section-title">Contact Me</h2>
         <div class="title-bar"></div>
-        <p class="section-desc">Feel free to connect directly for internship opportunities, CTF collaborations, or cybersecurity projects.</p>
+        <p class="section-desc">Interested in discussing an internship, collaboration, or security project? Drop a
+          message!</p>
       </div>
 
       <div class="contact-hub-wrapper">
         <div class="contact-hub-card glass-card">
           <div class="contact-hub-header">
-            <div class="hub-avatar">
+            <div class="hub-avatar" aria-hidden="true">
               <span class="avatar-text">AM</span>
             </div>
             <div class="hub-intro">
               <h3 class="hub-name">Ankit Makar</h3>
-              <p class="hub-role">Second-Year Cybersecurity Student & Developer</p>
-              <div class="status-badge" style="margin-top: 6px;">
+              <p class="hub-role">Second-Year Cybersecurity Student &amp; Developer · SNIST</p>
+              <div class="status-badge" style="margin-top: 8px;">
                 <span class="dot live-pulse"></span>
-                Open for Internships & Collaborations
+                <span>Open for Internships &amp; Collaborations</span>
               </div>
             </div>
           </div>
@@ -703,42 +1191,42 @@
           <div class="contact-cards-grid">
             <!-- Email Item -->
             <a href="mailto:ankitmakar06@gmail.com" class="contact-hub-item glass-item">
-              <div class="contact-hub-icon email-icon">
+              <div class="contact-hub-icon email-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div class="contact-hub-info">
-                <span class="hub-label">Email Address</span>
+                <span class="hub-label">Email Address (Click to Email)</span>
                 <span class="hub-value">ankitmakar06@gmail.com</span>
               </div>
-              <div class="hub-arrow">
+              <div class="hub-arrow" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </div>
             </a>
 
             <!-- LinkedIn Item -->
             <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="contact-hub-item glass-item">
-              <div class="contact-hub-icon linkedin-icon">
+              <div class="contact-hub-icon linkedin-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
               </div>
               <div class="contact-hub-info">
-                <span class="hub-label">LinkedIn Profile</span>
+                <span class="hub-label">LinkedIn Profile &amp; Certificate Proofs</span>
                 <span class="hub-value">linkedin.com/in/ankit-makar-73088737a</span>
               </div>
-              <div class="hub-arrow">
+              <div class="hub-arrow" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
               </div>
             </a>
 
             <!-- GitHub Item -->
             <a href="https://github.com/ankitmakar" target="_blank" rel="noopener noreferrer" class="contact-hub-item glass-item">
-              <div class="contact-hub-icon github-icon">
+              <div class="contact-hub-icon github-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               </div>
               <div class="contact-hub-info">
-                <span class="hub-label">GitHub Profile</span>
+                <span class="hub-label">GitHub Profile &amp; Repositories</span>
                 <span class="hub-value">github.com/ankitmakar</span>
               </div>
-              <div class="hub-arrow">
+              <div class="hub-arrow" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
               </div>
             </a>
@@ -747,8 +1235,11 @@
           <div class="contact-hub-footer">
             <a href="mailto:ankitmakar06@gmail.com" class="btn primary-btn">
               <span>Send Direct Email</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </a>
+            <button type="button" class="btn glass-btn" id="copy-email-btn" data-copy="ankitmakar06@gmail.com">
+              <span>Copy Email Address</span>
+            </button>
             <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="btn glass-btn">
               <span>Connect on LinkedIn</span>
             </a>
@@ -761,21 +1252,44 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="footer-content">
-      <div class="footer-logo">
-        <span class="logo-box">AM</span>
-        <span>Ankit Makar</span>
+      <div class="footer-brand-block">
+        <a href="#home" class="footer-logo">
+          <span class="logo-box">AM</span>
+          <span>Ankit Makar</span>
+        </a>
+        <p class="footer-copy">&copy; <span id="year"></span> Ankit Makar. Cybersecurity &amp; Developer Portfolio.</p>
       </div>
-      <p class="footer-copy">© <span id="year"></span> Ankit Makar. Built with Glassmorphism aesthetic.</p>
-      <a href="#home" class="back-to-top" title="Back to top" aria-label="Back to top">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-      </a>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#home" class="footer-link">Home</a>
+        <a href="#about" class="footer-link">About</a>
+        <a href="#certifications" class="footer-link">Certifications</a>
+        <a href="#projects" class="footer-link">Projects</a>
+        <a href="#skills" class="footer-link">Skills</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </nav>
+
+      <div class="footer-actions">
+        <a href="mailto:ankitmakar06@gmail.com" class="footer-icon-link" title="Email Ankit Makar" aria-label="Email Ankit Makar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ankit-makar-73088737a" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/ankitmakar" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="GitHub Profile" aria-label="GitHub Profile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="#home" class="back-to-top" id="back-to-top-btn" title="Back to top" aria-label="Back to top">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <!-- Toast Notification for Copying Certificate ID -->
-  <div class="toast-notification" id="toast-notification">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="toast-message">Certificate ID copied to clipboard!</span>
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-message">Copied to clipboard!</span>
   </div>
 
   <script src="script.js"></script>

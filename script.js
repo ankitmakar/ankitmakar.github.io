@@ -9,54 +9,19 @@ document.addEventListener("DOMContentLoaded", () => {
     yearSpan.textContent = new Date().getFullYear();
   }
 
-  // 2. Mobile Menu Toggle
-  const mobileBtn = document.getElementById("mobile-menu-btn");
-  const mobileMenu = document.getElementById("mobile-menu");
+  // 2. Top Nav Scroll State & ScrollSpy
+  const topNav = document.getElementById("top-nav");
+  const sections = document.querySelectorAll("section[id]");
+  const desktopLinks = document.querySelectorAll(".desktop-nav .nav-link");
   const mobileLinks = document.querySelectorAll(".mobile-nav-link");
 
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener("click", () => {
-      mobileBtn.classList.toggle("open");
-      mobileMenu.classList.toggle("open");
-    });
+  function updateNavOnScroll() {
+    if (topNav) {
+      topNav.classList.toggle("scrolled", window.scrollY > 24);
+    }
 
-    mobileLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileBtn.classList.remove("open");
-        mobileMenu.classList.remove("open");
-      });
-    });
-  }
-
-  // 3. Certificate Category Filtering
-  const filterTabs = document.querySelectorAll(".filter-tab");
-  const certCards = document.querySelectorAll(".cert-card");
-
-  filterTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      filterTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-
-      const filterValue = tab.getAttribute("data-filter");
-
-      certCards.forEach((card) => {
-        const category = card.getAttribute("data-category");
-        if (filterValue === "all" || category === filterValue) {
-          card.classList.remove("hide");
-        } else {
-          card.classList.add("hide");
-        }
-      });
-    });
-  });
-
-  // 4. ScrollSpy Navigation Highlighting
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".desktop-nav .nav-link");
-
-  window.addEventListener("scroll", () => {
-    let currentSectionId = "";
-    const scrollPos = window.scrollY + 120;
+    let currentSectionId = "home";
+    const scrollPos = window.scrollY + 130;
 
     sections.forEach((section) => {
       const sectionTop = section.offsetTop;
@@ -66,64 +31,161 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    navLinks.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === `#${currentSectionId}`) {
-        link.classList.add("active");
+    // If scrolled to the very bottom, highlight Contact
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+      currentSectionId = "contact";
+    }
+
+    const syncActive = (links) => {
+      links.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentSectionId}`);
+      });
+    };
+
+    syncActive(desktopLinks);
+    syncActive(mobileLinks);
+  }
+
+  window.addEventListener("scroll", updateNavOnScroll, { passive: true });
+  updateNavOnScroll();
+
+  // 3. Mobile Menu Toggle (with ARIA, Escape, and outside-click support)
+  const mobileBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mobileBtn || !mobileMenu) return;
+    mobileBtn.classList.toggle("open", isOpen);
+    mobileMenu.classList.toggle("open", isOpen);
+    mobileBtn.setAttribute("aria-expanded", String(isOpen));
+    mobileMenu.setAttribute("aria-hidden", String(!isOpen));
+  }
+
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !mobileMenu.classList.contains("open");
+      setMobileMenuOpen(willOpen);
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMobileMenuOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        mobileMenu.classList.contains("open") &&
+        !mobileMenu.contains(e.target) &&
+        !mobileBtn.contains(e.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+        setMobileMenuOpen(false);
+        mobileBtn.focus();
+      }
+    });
+  }
+
+  // 4. Certificate Category Filtering
+  const filterTabs = document.querySelectorAll(".filter-tab");
+  const certCards = document.querySelectorAll(".cert-card");
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      filterTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      const filterValue = tab.getAttribute("data-filter");
+
+      certCards.forEach((card) => {
+        const category = card.getAttribute("data-category");
+        const shouldShow = filterValue === "all" || category === filterValue;
+        card.classList.toggle("hide", !shouldShow);
+      });
+    });
+  });
+
+  // 5. Copy Buttons (Certificate IDs & Email Address)
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const valueToCopy = btn.getAttribute("data-copy");
+      if (valueToCopy) {
+        copyTextWithFeedback(valueToCopy, btn);
       }
     });
   });
 
-  // 5. Contact Form Submission Handling
-  const contactForm = document.getElementById("contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
+  // 6. Back-to-top button smooth scroll
+  const backToTopBtn = document.getElementById("back-to-top-btn");
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      const submitBtn = contactForm.querySelector("button[type='submit']");
-      const originalText = submitBtn.innerHTML;
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span>Sending...</span>`;
-
-      setTimeout(() => {
-        showToast("Thank you for reaching out! I will get back to you soon.");
-        contactForm.reset();
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-      }, 750);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 });
 
 /**
- * Copy Certificate ID / Credential string to clipboard
- * @param {string} text - Certificate ID to copy
- * @param {HTMLElement} btnElement - The button element triggered
+ * Copy text to clipboard with legacy fallback for file:// or restricted contexts
+ * @param {string} text
+ * @param {HTMLElement} btnElement
  */
-function copyCertId(text, btnElement) {
-  navigator.clipboard.writeText(text).then(() => {
+function copyTextWithFeedback(text, btnElement) {
+  const onSuccess = () => {
     showToast(`Copied "${text}" to clipboard!`);
 
-    // Temporary button icon state update
-    if (btnElement) {
+    if (btnElement && btnElement.classList.contains("copy-btn")) {
       const originalHTML = btnElement.innerHTML;
-      btnElement.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+      btnElement.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
       btnElement.style.transform = "scale(1.15)";
-      
+
       setTimeout(() => {
         btnElement.innerHTML = originalHTML;
         btnElement.style.transform = "scale(1)";
       }, 1800);
     }
-  }).catch((err) => {
-    console.error("Clipboard copy failed:", err);
-    showToast("Failed to copy credential ID");
-  });
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+  } else {
+    fallbackCopy(text, onSuccess);
+  }
+}
+
+function fallbackCopy(text, onSuccess) {
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    if (ok) {
+      onSuccess();
+    } else {
+      showToast("Copy failed — please copy manually.");
+    }
+  } catch (err) {
+    console.error("Fallback copy failed:", err);
+    showToast("Copy failed — please copy manually.");
+  }
 }
 
 /**
  * Trigger Toast Notification
- * @param {string} message 
+ * @param {string} message
  */
 let toastTimeout;
 function showToast(message) {
